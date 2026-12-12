@@ -37,7 +37,7 @@ a couple of simultaneous activations, so a separate account avoids knocking out 
 
 ## Triggering a build
 
-- **Automatic:** publish a GitHub Release (`VX.Y.Z`) — the end of the `/btv-release` flow. The
+- **Automatic:** publish a GitHub Release (`VX.Y.Z`), the last step of a release. The
   builds attach to that release as assets when they finish. (A release with no assets for ~20 min
   is normal: the builds are still running.)
 - **Manual:** **Actions -> Build BTVReplay -> Run workflow**. Left empty, it produces workflow
