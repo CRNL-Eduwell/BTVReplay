@@ -70,7 +70,8 @@ nothing patient-identifying, goes into this repo's commits, PRs, docs or fixture
 - `Assets/Config/` — atlases, MNI meshes, sounds, `.prov` protocols, and test patient bases in
   `PatientBase/` (contain machine-absolute paths; treat as fixtures, never real patient data).
 - `Assets/Scripts/Editor/BTVReplayBuilderWindow.cs` — build menu (Win/Linux/macOS-arm64);
-  copies `Assets/Config` next to the build. Output paths are hardcoded.
+  copies `Assets/Config` next to the build. The user picks the output folder; the window remembers
+  it in EditorPrefs (default `<project>/Builds/`).
 
 ## Gotchas
 
