@@ -17,7 +17,7 @@ nothing patient-identifying, goes into this repo's commits, PRs, docs or fixture
   2021.3.16f1 in June 2026.
 - Single scene: `Assets/_main.unity`, YAML (Force Text serialization since June 2026).
 - No asmdefs. Edit-mode tests live in `Assets/Scripts/Editor/Tests/` (run via the Unity Test
-  Runner or headless with the `verify-btv` skill); with no asmdefs they compile into
+  Runner or headless, see *Building, testing and opening a pull request*); with no asmdefs they compile into
   the predefined `Assembly-CSharp-Editor`. There is no CI gate and no play-mode coverage.
 - Comments and commit messages are a French/English mix; UI strings English.
 
@@ -126,66 +126,20 @@ nothing patient-identifying, goes into this repo's commits, PRs, docs or fixture
 - **Commit style**: `type: short description` (e.g. `feat:`, `fix:`, `docs:`, `chore:`,
   `refactor:`, `build:`, `perf:`).
 
-## PR Template
+## Building, testing and opening a pull request
 
-The `/btv-pr` skill drafts a PR to this spec and opens it against `develop`. This section is the
-canonical spec the skill follows — edit it here and the skill re-reads it; keep the two in sync.
+These steps need only this repository and the Unity editor named in `ProjectSettings/ProjectVersion.txt`.
 
-Open with a lead paragraph (no heading): one or two sentences saying what the change does
-and where it comes from — cite the review section / tier it closes (`review §2 "culture
-bugs"`, `Closes the review's §5 …`, `tier E item #1`). Then add only the sections the change
-warrants. A small PR (e.g. #30, #32) is just the lead paragraph plus a bullet list; reach for
-headings only when the change has genuinely distinct parts.
+- **Build**: open the project in Unity Hub, then use the build menu (`Assets/Scripts/Editor/BTVReplayBuilderWindow.cs`). CI builds the release players with `.github/workflows/build.yml`; `.github/workflows/README.md` explains it.
+- **Test**: run the edit-mode suite in the Unity Test Runner, or headless with the editor closed on that checkout (exit code 0 means every test passed, 2 means at least one failed, anything else means the run did not complete, so read the log):
 
-Common sections, in this order, pick what fits:
-- `## What` — summary of the change (refactors).
-- `## Design` — the approach and the decisions behind it (features).
-- `## Pieces` — the new components / files introduced.
-- `## The crash` then `## Fixes` — root cause first, then the fixes (bug PRs).
-- `## Collateral` (or an inline `Drive-by:` bullet) — incidental changes ridden along.
-- `## Tests` — count + what they pin (`13 new edit-mode tests …`, `Full suite: 83/83 passing`).
-- `## Verification` (or `## Manual verification suggested`) — the exact in-editor flows
-  exercised, led with `In-editor: …`. Present on every non-trivial PR (the app has no CI gate).
-- A closing note for scope: `Known warts left as-is: …`, or what a follow-up PR will land.
+  ```sh
+  <Unity editor binary> -batchmode -nographics -projectPath . \
+    -runTests -testPlatform EditMode -testResults editmode-results.xml -logFile unity.log
+  ```
 
-### PR body style
-
-- Dense and precise — explain the **why** and the prior broken behaviour, not just the diff.
-  Name the old failure mode (`used to …`, `the old implementation …`) before the fix.
-- Bullets lead with a bold phrase naming the change, then the explanation:
-  `- **Rename = replace**: EditSubjectName now swaps in a renamed copy …`.
-- Make it traceable: reference code as `file.cs:line` and cite review sections (`§1.2–1.3`).
-- Report tests and verification honestly — counts, pass totals, what each test pins; if a step
-  was manual-only, skipped, or deferred to a follow-up, say so plainly.
-- Follow the Git & GitHub rules above: no tool attribution, PRs target `develop`.
-
-## Release Template
-
-The `/btv-release` skill runs this whole ritual (version bump → develop→master merge → tag →
-notes). This section is the canonical spec the skill follows.
-
-One GitHub release per version: name `BTVReplay X.Y.Z`, tag `VX.Y.Z` (capital `V`). The
-develop→master merge that precedes the release uses the subject `Merge develop into master:
-VX.Y.Z` — capital `V` too, matching the tag. (Historical note: the 4.1.0/4.2.0 merge subjects
-used a lowercase `v`; that was inconsistent with the tags, standardized to capital `V` going
-forward.) A release rolls up the PRs since the last one into user-facing themes — it speaks to
-operators, not to the code.
-
-- Optional one-line lead stating the release's arc, for a major version (4.0.0: "The
-  foundation release of the modernization effort: …"); minor releases skip it.
-- Group changes under theme headings chosen to fit the release — e.g. `## Reliability`,
-  `## Fixes`, `## Performance`, `## Internal`, `## Platform`, `## Security`, `## Data safety`,
-  `## Build`. Not a fixed set; use the few that cover the work.
-- Each section is a plain bullet list.
-
-### Release body style
-
-- Outcome-oriented and user-facing: describe the behaviour change and its effect, not the
-  mechanism. No bold lead-ins, no `file.cs:line`, no review-section citations (those stay in
-  the PRs) — one release bullet rolls up one or more PRs into a single plain sentence.
-- Name the prior bad behaviour in plain terms ("used to vanish", "two launches could
-  previously destroy the base entirely") so the value of the fix is clear.
-- Bold only a key version / engine fact when it matters (`**Unity 6.4 (6000.4.10f1)**`).
+  There is no play-mode coverage, so also try the change in the editor against the test bases in `Assets/Config/PatientBase/`.
+- **Open a pull request** from a feature branch against `develop`. Title it `type: short description`. In the body, say what the change does and why, name the old behaviour it fixes, list any tests added with the full-suite total, and describe what you tried in the editor (or say that a docs-only change needs no editor check). No tool attribution, and never anything patient-identifying.
 
 ## Current modernization effort
 

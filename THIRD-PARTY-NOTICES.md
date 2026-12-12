@@ -19,7 +19,6 @@ exist and carry it.
 | LLVM OpenMP runtime | Apache-2.0 WITH LLVM-exception | linked into the macOS Framework plugin |
 | GCC `libgomp` | GPL-3.0 WITH GCC-exception-3.1 | Linux plugin |
 | Microsoft Visual C++ runtime | Microsoft distributable code | Windows DLLs |
-| pstack | MIT | adapted text in a Claude Code skill |
 
 ## HiBoP
 
@@ -275,37 +274,6 @@ Copyright (c) 2003, 2007-14 Massachusetts Institute of Technology
   `ucrtbase.dll` in `Assets/Plugins/Windows-x86_64/`
 - Microsoft redistributable code, shipped unmodified next to the plugins under the Visual Studio and
   Windows SDK licence terms. It is not open source and is not covered by BTVReplay's licence.
-
-## pstack
-
-- Source: https://github.com/cursor/plugins/tree/main/pstack (commit `ecc249f`)
-- Licence: MIT
-- Adapted in:
-  - `.claude/skills/verify-btv/SKILL.md`
-
-```
-MIT License
-
-Copyright (c) 2026 Lauren Tan
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
 
 ## Not third-party
 
