@@ -18,7 +18,7 @@ nothing patient-identifying, goes into this repo's commits, PRs, docs or fixture
 - Single scene: `Assets/_main.unity`, YAML (Force Text serialization since June 2026).
 - No asmdefs. Edit-mode tests live in `Assets/Scripts/Editor/Tests/` (run via the Unity Test
   Runner or headless, see *Building, testing and opening a pull request*); with no asmdefs they compile into
-  the predefined `Assembly-CSharp-Editor`. There is no CI gate and no play-mode coverage.
+  the predefined `Assembly-CSharp-Editor`.
 - Comments and commit messages are a French/English mix; UI strings English.
 
 ## Layout
@@ -45,8 +45,9 @@ nothing patient-identifying, goes into this repo's commits, PRs, docs or fixture
   Edit-mode source gates enforce both rules without runtime exceptions.
 - `Assets/Scripts/Messenger/` — typed pub/sub singleton. One handler per (recipient,
   MessageContext enum); messages carry typed `TaskToExecute` enum op-codes. Register in
-  Awake/Start, Unregister in OnDestroy. Dispatch is registration-order, allocation-free,
-  per-handler exception-isolated; duplicate registrations are rejected with a console error.
+  Awake/Start, Unregister in OnDestroy, always with the **same** context. Dispatch is
+  registration-order, allocation-free, per-handler exception-isolated; duplicate registrations are
+  rejected with a console error.
 - `Assets/Scripts/Brain/` — runtime meshes from `.tri`/`.gii`, electrode spheres (`Site`),
   rendered by a dedicated camera at x=-10000 into a RenderTexture shown via `BrainWarden`.
 - `Assets/Scripts/Traces/` — LineRenderer-based EEG traces, full redraw on every video tick from
@@ -99,8 +100,6 @@ nothing patient-identifying, goes into this repo's commits, PRs, docs or fixture
   `ReadWindow`, `MinMax` and `ISampleSource.ReadRange` block on disk I/O, which can take seconds on
   a network share; call them inside `Task.Run` (`OverviewBaseline` is the pattern for a value the
   UI waits on: start the read, keep drawing, redraw when it lands).
-- Messenger: one handler per (recipient, context) — a duplicate registration is rejected and
-  logged as an error; always pair Register/Unregister with the **same** context.
 - Many GameObject lookups are by scene-object name string (`GameObject.Find`) — renaming
   scene objects breaks runtime behavior.
 - Never add `using UnityEditor;` to runtime scripts without an `#if UNITY_EDITOR` guard —
@@ -139,14 +138,13 @@ These steps need only this repository and the Unity editor named in `ProjectSett
     -runTests -testPlatform EditMode -testResults editmode-results.xml -logFile unity.log
   ```
 
-  There is no play-mode coverage, so also try the change in the editor against the test bases in `Assets/Config/PatientBase/`.
+  There is no CI test gate and no play-mode coverage, so also try the change in the editor against the test bases in `Assets/Config/PatientBase/`.
 - **Open a pull request** from a feature branch against `develop`. Title it `type: short description`. In the body, say what the change does and why, name the old behaviour it fixes, list any tests added with the full-suite total, and describe what you tried in the editor (or say that a docs-only change needs no editor check). No tool attribution, and never anything patient-identifying.
 
 ## Current modernization effort
 
 Full review with file:line findings: `Docs/code-review-2026-06.md`.
 Plan (phased): security triage → repo hygiene → data-safety fixes → Unity LTS upgrade →
-perf/architecture cleanup → tests. Keep changes incremental; edit-mode tests now cover parts
-of the data/services layer (`Assets/Scripts/Editor/Tests/`) but there's no CI gate and no
-play-mode coverage, so also verify in-editor with the test bases in `Assets/Config/PatientBase/`
-after each step.
+perf/architecture cleanup → tests. Keep changes incremental, and verify each step as *Test*
+above says; edit-mode tests now cover parts of the data/services layer
+(`Assets/Scripts/Editor/Tests/`).
